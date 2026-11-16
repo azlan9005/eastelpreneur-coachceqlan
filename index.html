@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daftar Sebagai Dealer | Eastelpreneur</title>
+<meta name="description" content="Daftar sebagai dealer Eastelpreneur dan mula jana income tambahan.">
+<meta name="theme-color" content="#0d1b3e">
+<meta property="og:title" content="Daftar Sebagai Dealer | Eastelpreneur">
+<meta property="og:description" content="Tonton video dan daftar sebagai dealer Eastelpreneur.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0d1b3e;--blue:#0066dd;--blue-soft:#cfe2fb;--yellow:#f5c518;--red:#d6333a;--green:#1fa971;
+    --ink:#0d1b3e;--muted:#5c6785;--bg:#f5f8fe;--card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .blob{position:absolute;border-radius:50%;z-index:0;pointer-events:none}
+  .blob.b1{width:260px;height:260px;background:linear-gradient(135deg,#3d86e8,#1c56c9);top:-110px;right:-90px}
+  .blob.b2{width:170px;height:170px;background:var(--yellow);right:-100px;top:1100px}
+  .wrap{position:relative;max-width:560px;margin:0 auto;padding:18px 18px 0;z-index:1}
+  .page{position:relative;overflow:hidden}
+
+  .brand{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;border:2px solid var(--blue-soft);border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(13,27,62,.08)}
+  .brand .logo{background:var(--navy);border-radius:12px;padding:7px 12px;display:flex;align-items:center;min-height:38px}
+  .brand .logo img{height:24px;width:auto;display:block}
+  .brand .logo span{display:none;color:#fff;font-weight:800;letter-spacing:.08em;font-size:15px}
+  .brand .tag{font-weight:800;font-size:14px;color:var(--navy);letter-spacing:.02em}
+  .brand .tag b{color:var(--blue)}
+
+  .hero{text-align:center;padding:26px 4px 6px}
+  .hero h1{font-family:'Montserrat',sans-serif;font-weight:900;line-height:1.08;font-size:clamp(28px,8.2vw,44px);text-transform:uppercase;letter-spacing:-.01em}
+  .hero h1 .l1{color:var(--navy);display:block}
+  .hero h1 .l2{color:var(--blue);display:block}
+  .hero h1 .l3{color:var(--red);display:inline-block;position:relative;margin-top:2px}
+  .hero h1 .l3::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-6px;height:8px;background:var(--yellow);border-radius:999px;transform:rotate(-1.2deg);z-index:-1;opacity:.95}
+  .watch{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.02em;text-transform:uppercase}
+  .watch .hand{font-size:26px;display:inline-block;animation:pt 1.2s ease-in-out infinite}
+  @keyframes pt{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+  .video{margin-top:14px;border:3px solid var(--blue-soft);border-radius:26px;overflow:hidden;background:var(--navy);box-shadow:0 18px 40px rgba(13,27,62,.18);position:relative;aspect-ratio:16/10}
+  .video .poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 15%,rgba(61,134,232,.55),transparent 45%),radial-gradient(circle at 85% 85%,rgba(245,197,24,.35),transparent 40%),linear-gradient(135deg,#0d1b3e,#16306b);color:#fff;text-align:center;padding:16px;cursor:pointer;border:0;width:100%}
+  .video .poster .cap{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-top:78px}
+  .video .poster .bg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:rgba(30,34,45,.78);display:grid;place-items:center;transition:transform .2s,background .2s}
+  .play::before{content:"";margin-left:7px;border-style:solid;border-width:15px 0 15px 26px;border-color:transparent transparent transparent #fff}
+  .video .poster:hover .play{transform:translate(-50%,-50%) scale(1.08);background:var(--blue)}
+  .video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+
+  .steps{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(180deg,#fffdf6,#fff8e6);border:2px solid #e6cd8a;border-radius:24px;padding:14px 0}
+  .step{text-align:center;padding:4px 8px;border-right:2px solid #e6cd8a}
+  .step:last-child{border-right:0}
+  .step .n{font-family:'Montserrat',sans-serif;font-weight:800;font-size:28px;color:#8a6a10;line-height:1}
+  .step p{margin-top:6px;font-weight:700;font-size:14px;line-height:1.25}
+
+  .card{position:relative;margin-top:20px;background:var(--card);border:2px solid var(--blue-soft);border-radius:32px;padding:34px 20px 22px;box-shadow:0 22px 50px rgba(13,27,62,.1);overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(90deg,var(--yellow),var(--blue) 25%,var(--blue) 75%,var(--green))}
+  .card h2{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(24px,7vw,32px);text-align:center;letter-spacing:-.01em}
+  .card .sub{text-align:center;color:var(--muted);margin:6px 0 20px;font-size:15px}
+  .card .sub b{color:var(--navy)}
+  .field{margin-bottom:12px}
+  .field input,.field textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--blue-soft);border-radius:999px;padding:17px 22px;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+  .field textarea{border-radius:26px;resize:none;min-height:104px;line-height:1.45}
+  .field input::placeholder,.field textarea::placeholder{color:#7d87a3}
+  .field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,102,221,.14)}
+  .field.err input,.field.err textarea{border-color:var(--red)}
+  .field .msg{display:none;color:var(--red);font-size:13px;font-weight:600;margin:5px 0 0 20px}
+  .field.err .msg{display:block}
+  .btn{width:100%;margin-top:6px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:20px;letter-spacing:.02em;text-transform:uppercase;color:#fff;background:var(--blue);padding:19px;border-radius:999px;box-shadow:0 14px 26px rgba(0,102,221,.35);transition:transform .15s,box-shadow .15s,background .15s;display:block;text-align:center;text-decoration:none}
+  .btn:hover{background:#0058c4;transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px)}
+  .btn[disabled]{opacity:.7;cursor:wait}
+  .privacy{margin-top:16px;color:var(--muted);font-size:13.5px;line-height:1.5;text-align:center}
+  .privacy a{color:var(--blue);text-decoration:none;font-weight:600}
+
+  .success{display:none;text-align:center;padding:6px 0 4px}
+  .success .tick{width:74px;height:74px;border-radius:50%;margin:4px auto 14px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:40px;font-weight:800}
+  .success h3{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900}
+  .success p{color:var(--muted);margin-top:8px;line-height:1.55}
+  .success .chosen{margin:14px 0;background:#eef5ff;border:2px dashed var(--blue-soft);border-radius:18px;padding:12px;font-weight:800;color:var(--navy)}
+  .success a.btn{font-size:17px;background:#1fa971;box-shadow:0 14px 26px rgba(31,169,113,.3)}
+  .card.done .formpart{display:none}
+  .card.done .success{display:block}
+
+  .ref{text-align:center;color:var(--muted);font-weight:600;padding:22px 0 30px;border-top:2px solid var(--blue-soft);margin-top:26px}
+
+  .sec{margin-top:34px}
+  .sec h2.t{font-family:'Montserrat',sans-serif;font-weight:900;font-size:clamp(22px,6.4vw,30px);text-align:center;line-height:1.15}
+  .sec h2.t em{font-style:normal;color:var(--blue)}
+  .sec .lead{text-align:center;color:var(--muted);margin:8px 0 18px}
+  .grid{display:grid;gap:12px}
+  .item{background:#fff;border:2px solid var(--blue-soft);border-radius:22px;padding:16px 16px 16px 14px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 8px 22px rgba(13,27,62,.05)}
+  .item .ic{flex:0 0 48px;height:48px;border-radius:15px;background:#eef5ff;display:grid;place-items:center;font-size:24px}
+  .item h3{font-size:16.5px;font-weight:800}
+  .item p{color:var(--muted);font-size:14.5px;line-height:1.5;margin-top:3px}
+  .levels{display:flex;gap:8px;margin-top:10px}
+  .lv{flex:1;background:var(--navy);color:#fff;border-radius:14px;padding:8px 4px;text-align:center}
+  .lv b{display:block;font-family:'Montserrat',sans-serif;font-size:19px;color:var(--yellow)}
+  .lv span{font-size:11.5px;opacity:.85;font-weight:600}
+  .note{font-size:12.5px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.5}
+
+  details{background:#fff;border:2px solid var(--blue-soft);border-radius:20px;padding:15px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:800;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:22px;line-height:1;color:var(--blue);font-weight:800}
+  details[open] summary::after{content:"–"}
+  details p{margin-top:10px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .cta2{margin-top:22px}
+
+  footer{background:var(--navy);color:#fff;margin-top:34px;padding:46px 20px 40px;text-align:center}
+  footer .app{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--navy);text-decoration:none;border-radius:14px;padding:11px 20px;font-weight:800;border:2px solid #cfd6e6}
+  footer .app small{display:block;font-size:11px;font-weight:600;opacity:.7;text-align:left}
+  footer .app span.big{font-size:17px;text-align:left;display:block}
+  footer .app .ico{font-size:26px}
+  .soc{display:flex;justify-content:center;gap:16px;margin:30px 0 6px;flex-wrap:wrap}
+  .soc a{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;display:grid;place-items:center;font-weight:800;font-size:16px;transition:background .2s}
+  .soc a:hover{background:var(--blue)}
+  .links{margin:26px 0 18px;display:flex;justify-content:center;flex-wrap:wrap}
+  .links a{color:var(--yellow);text-decoration:none;font-weight:700;font-size:17px;padding:0 18px}
+  .links a+a{border-left:2px solid rgba(255,255,255,.35)}
+  footer .co{color:#9aa4c0;font-size:14px;line-height:1.8}
+  footer .disc{color:#8892b0;font-size:12px;line-height:1.6;margin-top:18px;max-width:440px;margin-inline:auto}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;background:#eaf1fc;border-radius:999px;padding:5px}
+  .tabs a{text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:11px 8px;border-radius:999px;color:#5c6785}
+  .tabs a.on{background:#0066dd;color:#fff;box-shadow:0 8px 18px rgba(0,102,221,.3)}
+  @media (min-width:700px){.blob.b1{right:calc(50% - 480px)}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">
+        <img src="https://eastel.com.my/wp-content/uploads/2025/10/Eastel-logo-white-100x100-1.svg" alt="Eastel" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span>EASTEL</span>
+      </div>
+      <div class="tag">EASTEL<b>preneur</b></div>
+    </div>
+
+    <nav class="tabs"><a href="#" class="on">Daftar Dealer</a><a href="beli-sim.html" id="tabSim">Beli SIM</a></nav>
+
+    <section class="hero">
+      <h1>
+        <span class="l1">Dah bertahun kerja,</span>
+        <span class="l2">income masih</span>
+        <span class="l3">tak cukup?</span>
+      </h1>
+      <div class="watch"><span class="hand">👇</span> Tonton video ni</div>
+    </section>
+
+    <div class="video" id="videoBox">
+      <button class="poster" id="poster" type="button" aria-label="Main video">
+        <span class="cap">Kenali peluang Eastelpreneur</span>
+        <span class="play"></span>
+      </button>
+    </div>
+
+    <div class="steps">
+      <div class="step"><div class="n">01</div><p>Tonton video<br>dulu</p></div>
+      <div class="step"><div class="n">02</div><p>Isi maklumat<br>dealer</p></div>
+      <div class="step"><div class="n">03</div><p>Hantar terus<br>ke WhatsApp</p></div>
+    </div>
+
+    <section class="card" id="daftar">
+      <div class="formpart">
+        <h2>Daftar Sebagai Dealer</h2>
+        <p class="sub"><b>Isi maklumat anda</b> dan kami hubungi anda melalui WhatsApp</p>
+
+        <form id="regForm" novalidate>
+          <div class="field" id="f-name">
+            <input id="name" type="text" placeholder="Nama" autocomplete="name" required>
+            <div class="msg">Sila isi nama anda.</div>
+          </div>
+          <div class="field" id="f-wa">
+            <input id="wa" type="tel" inputmode="tel" placeholder="Contact (cth: 0123456789)" autocomplete="tel" required>
+            <div class="msg">Nombor contact tidak sah. Guna format 01X-XXXXXXX.</div>
+          </div>
+          <div class="field" id="f-addr">
+            <textarea id="addr" placeholder="Alamat" autocomplete="street-address" required></textarea>
+            <div class="msg">Sila isi alamat penuh anda.</div>
+          </div>
+          <div class="field" id="f-email">
+            <input id="email" type="email" inputmode="email" placeholder="Email" autocomplete="email" required>
+            <div class="msg">Sila isi alamat email yang sah.</div>
+          </div>
+          <div class="field" id="f-age">
+            <input id="age" type="number" inputmode="numeric" min="18" max="99" placeholder="Umur" required>
+            <div class="msg">Umur mesti 18 tahun ke atas.</div>
+          </div>
+          <button class="btn" id="submitBtn" type="submit">Daftar Sekarang</button>
+        </form>
+
+        <p class="privacy">🔒 Maklumat anda dilindungi. Dengan mendaftar, anda bersetuju maklumat ini dihantar melalui WhatsApp untuk tujuan pendaftaran dealer, tertakluk kepada <a href="https://eastel.com.my/privacy-policy" target="_blank" rel="noopener">Dasar Privasi</a>.</p>
+      </div>
+
+      <div class="success" id="success">
+        <div class="tick">✓</div>
+        <h3>Satu langkah lagi!</h3>
+        <p>WhatsApp akan terbuka dengan maklumat anda. Tekan <b>Hantar</b> untuk siapkan pendaftaran. Kalau WhatsApp tak terbuka, tekan butang di bawah.</p>
+        <div class="chosen" id="chosen"></div>
+        <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Hantar di WhatsApp</a>
+      </div>
+    </section>
+
+    <div class="ref">▶ Kod Referral: <span id="refName">E-0247607</span></div>
+
+    <section class="sec">
+      <h2 class="t">Apa itu <em>Eastelpreneur</em>?</h2>
+      <p class="lead">Program rakan kongsi Eastel untuk anda jana ganjaran daripada rangkaian pelanggan anda.</p>
+      <div class="grid">
+        <div class="item">
+          <div class="ic">📈</div>
+          <div>
+            <h3>Reload Incentive 3 Level</h3>
+            <p>Dapat peratusan setiap kali rangkaian anda buat reload.</p>
+            <div class="levels">
+              <div class="lv"><b>13%</b><span>Level 1</span></div>
+              <div class="lv"><b>3%</b><span>Level 2</span></div>
+              <div class="lv"><b>8%</b><span>Level 3</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="ic">🎁</div>
+          <div><h3>Onboarding Bonus</h3><p>Ganjaran setiap pendaftaran SIM baru, bermula RM8 hingga RM20 mengikut tier dan jenis pendaftaran.</p></div>
+        </div>
+        <div class="item">
+          <div class="ic">🎂</div>
+          <div><h3>Ganjaran Hari Lahir</h3><p>Bonus top-up 100% pada hari lahir anda.</p></div>
+        </div>
+        <div class="item">
+          <div class="ic">🤝</div>
+          <div><h3>Bantuan Kebajikan &amp; Legasi</h3><p>RM500 sokongan untuk kematian ahli keluarga terdekat, ditambah elaun sehingga RM1,000 (tertakluk kelayakan). Insentif layak boleh diwariskan kepada waris.</p></div>
+        </div>
+        <div class="item">
+          <div class="ic">🕌</div>
+          <div><h3>Pensijilan Shariah</h3><p>Program keahlian Eastel dinyatakan patuh Shariah oleh Masyref Advisor.</p></div>
+        </div>
+      </div>
+      <p class="note">Kadar dan ganjaran adalah mengikut maklumat rasmi Eastel dan tertakluk kepada terma &amp; syarat. Pendapatan tidak dijamin dan bergantung kepada usaha individu.</p>
+      <div class="cta2" style="display:grid;gap:10px"><a class="btn" href="#daftar">Daftar Sebagai Dealer</a><a class="btn" id="toSim" href="beli-sim.html" style="background:#fff;color:#0066dd;border:2px solid #0066dd;box-shadow:none">Beli SIM Eastel</a></div>
+    </section>
+
+    <section class="sec">
+      <h2 class="t">Soalan <em>lazim</em></h2>
+      <p class="lead"></p>
+      <details>
+        <summary>Macam mana nak jadi dealer?</summary>
+        <p>Isi borang di atas. Maklumat anda akan dihantar terus ke WhatsApp kami dan kami akan hubungi anda untuk langkah seterusnya.</p>
+      </details>
+      <details>
+        <summary>Eastel guna rangkaian apa?</summary>
+        <p>Eastel beroperasi sebagai MVNO menggunakan infrastruktur rangkaian U Mobile, dan diurus oleh Anchor Communications Sdn. Bhd.</p>
+      </details>
+      <details>
+        <summary>Apa yang ada dalam SIM Starter Kit?</summary>
+        <p>Menurut laman rasmi Eastel: 50% nilai eCOMM tambahan, 30 keping SIM standard, 30 flyer pemasaran dan 1 Polo Shirt Eastel.</p>
+      </details>
+      <details>
+        <summary>Berapa umur minimum untuk daftar?</summary>
+        <p>Pendaftar mesti berumur 18 tahun ke atas.</p>
+      </details>
+    </section>
+  </div>
+
+  <footer>
+    <a class="app" href="https://eastel.com.my/downloads/" target="_blank" rel="noopener">
+      <span class="ico">📱</span>
+      <span><small>Muat turun</small><span class="big">Eastel App</span></span>
+    </a>
+    <div class="soc">
+      <a href="https://www.facebook.com/eastelofficial/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+      <a href="https://www.youtube.com/@Eastel_official" target="_blank" rel="noopener" aria-label="YouTube">▶</a>
+      <a href="https://www.tiktok.com/@eastel_official" target="_blank" rel="noopener" aria-label="TikTok">♪</a>
+      <a href="https://www.instagram.com/eastel_official/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+      <a href="https://x.com/Eastel_official" target="_blank" rel="noopener" aria-label="X">𝕏</a>
+      <a href="https://www.linkedin.com/company/eastel-official" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+    </div>
+    <div class="links">
+      <a href="https://eastel.com.my/terms-and-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+      <a href="https://eastel.com.my/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+    </div>
+    <div class="co">
+      Eastel diurus oleh Anchor Communications Sdn. Bhd. (1566613-W)<br>
+      Rangkaian: U Mobile (MVNO)<br>
+      © <span id="yr">2026</span> Hak Cipta Terpelihara
+    </div>
+    <p class="disc">Halaman pendaftaran dealer ini dikendalikan oleh ahli Eastelpreneur dan bukan laman web rasmi Eastel. Semua maklumat produk tertakluk kepada terma &amp; syarat Eastel.</p>
+  </footer>
+</div>
+
+<script>
+/* ============ TETAPAN (edit di sini) ============ */
+const CONFIG = {
+  VIDEO_YOUTUBE_ID: "",           // contoh: "dQw4w9WgXcQ"  (kosongkan jika guna MP4)
+  VIDEO_MP4_URL: "",              // contoh: "https://domain.com/video.mp4"
+  VIDEO_POSTER: "",               // URL gambar thumbnail (optional)
+  WHATSAPP_NUMBER: "60143658655", // nombor WhatsApp penerima, format 60xxxxxxxxx
+  WEBHOOK_URL: "",                // optional: Google Apps Script / Make / Zapier untuk simpan salinan lead
+  DEFAULT_REFERRAL: "E-0247607"   // kod referral jika tiada ?ref= dalam URL
+};
+/* ================================================ */
+
+const $ = s => document.querySelector(s);
+$("#yr").textContent = new Date().getFullYear();
+
+/* referral dari URL: ?ref=Nama */
+(function(){
+  let ref = CONFIG.DEFAULT_REFERRAL;
+  try{ const p = new URLSearchParams(location.search).get("ref"); if(p) ref = p.slice(0,40); }catch(e){}
+  $("#refName").textContent = ref;
+  if(ref !== CONFIG.DEFAULT_REFERRAL){ const q = "?ref=" + encodeURIComponent(ref); $("#tabSim").href = "beli-sim.html" + q; $("#toSim").href = "beli-sim.html" + q; }
+})();
+
+/* video */
+(function(){
+  const box = $("#videoBox"), poster = $("#poster");
+  if(CONFIG.VIDEO_POSTER){
+    const img = document.createElement("img");
+    img.className = "bg-img"; img.src = CONFIG.VIDEO_POSTER; img.alt = "";
+    poster.prepend(img);
+  }
+  poster.addEventListener("click", () => {
+    if(CONFIG.VIDEO_YOUTUBE_ID){
+      box.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(CONFIG.VIDEO_YOUTUBE_ID)}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Video"></iframe>`;
+    }else if(CONFIG.VIDEO_MP4_URL){
+      box.innerHTML = `<video src="${CONFIG.VIDEO_MP4_URL}" controls autoplay playsinline></video>`;
+    }else{
+      $("#daftar").scrollIntoView({behavior:"smooth"});
+    }
+  });
+})();
+
+/* validation & submit */
+function normWA(v){
+  let d = v.replace(/\D/g, "");
+  if(d.startsWith("0")) d = "6" + d;
+  return d;
+}
+function setErr(id, bad){ $(id).classList.toggle("err", !!bad); return !bad; }
+
+$("#regForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#name").value.trim();
+  const wa = normWA($("#wa").value);
+  const addr = $("#addr").value.trim().replace(/\s*\n\s*/g, ", ");
+  const email = $("#email").value.trim();
+  const age = parseInt($("#age").value, 10);
+
+  const ok = [
+    setErr("#f-name", name.length < 2),
+    setErr("#f-wa", !/^601\d{8,9}$/.test(wa)),
+    setErr("#f-addr", addr.length < 8),
+    setErr("#f-email", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)),
+    setErr("#f-age", !(age >= 18 && age <= 99))
+  ].every(Boolean);
+  if(!ok) return;
+
+  const btn = $("#submitBtn");
+  btn.disabled = true; btn.textContent = "Sedang proses...";
+
+  const referral = $("#refName").textContent;
+  const payload = { name, contact: wa, address: addr, email, age, referral,
+                    submittedAt: new Date().toISOString(), page: location.href };
+
+  if(CONFIG.WEBHOOK_URL){
+    try{
+      await fetch(CONFIG.WEBHOOK_URL, { method:"POST", mode:"no-cors",
+        headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(payload) });
+    }catch(err){}
+  }
+
+  const msg =
+"*PENDAFTARAN DEALER EASTELPRENEUR*\n\n" +
+"Nama: " + name + "\n" +
+"Contact: " + $("#wa").value.trim() + "\n" +
+"Alamat: " + addr + "\n" +
+"Email: " + email + "\n" +
+"Umur: " + age + "\n" +
+"Kod Referral: " + referral;
+  const url = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+
+  $("#chosen").textContent = "👤 " + name;
+  $("#waBtn").href = url;
+  $("#daftar").classList.add("done");
+  $("#daftar").scrollIntoView({behavior:"smooth", block:"start"});
+  window.location.href = url;
+});
+
+["#name","#wa","#addr","#email","#age"].forEach(id => {
+  $(id).addEventListener("input", () => $(id).closest(".field").classList.remove("err"));
+});
+</script>
+</body>
+</html>
