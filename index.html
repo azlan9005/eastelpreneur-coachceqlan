@@ -125,8 +125,8 @@
   .links a+a{border-left:2px solid rgba(255,255,255,.35)}
   footer .co{color:#9aa4c0;font-size:14px;line-height:1.8}
   footer .disc{color:#8892b0;font-size:12px;line-height:1.6;margin-top:18px;max-width:440px;margin-inline:auto}
-  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;background:#eaf1fc;border-radius:999px;padding:5px}
-  .tabs a{text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:11px 8px;border-radius:999px;color:#5c6785}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;background:#eaf1fc;border-radius:999px;padding:5px}
+  .tabs a{text-align:center;text-decoration:none;font-weight:800;font-size:13px;padding:11px 4px;border-radius:999px;color:#5c6785}
   .tabs a.on{background:#0066dd;color:#fff;box-shadow:0 8px 18px rgba(0,102,221,.3)}
   @media (min-width:700px){.blob.b1{right:calc(50% - 480px)}}
 </style>
@@ -145,7 +145,7 @@
       <div class="tag">EASTEL<b>preneur</b></div>
     </div>
 
-    <nav class="tabs"><a href="#" class="on">Daftar Dealer</a><a href="beli-sim.html" id="tabSim">Beli SIM</a></nav>
+    <nav class="tabs"><a href="#" class="on">Daftar Dealer</a><a href="beli-sim.html" id="tabSim">Beli SIM</a><a href="blueprint.html" id="tabBp">Blueprint</a></nav>
 
     <section class="hero">
       <h1>
@@ -195,10 +195,10 @@
             <input id="age" type="number" inputmode="numeric" min="18" max="99" placeholder="Umur" required>
             <div class="msg">Umur mesti 18 tahun ke atas.</div>
           </div>
-          <button class="btn" id="submitBtn" type="submit">Daftar Sekarang</button>
+<button class="btn" id="submitBtn" type="submit">Daftar Sekarang</button>
         </form>
 
-        <p class="privacy">🔒 Maklumat anda dilindungi. Dengan mendaftar, anda bersetuju maklumat ini dihantar melalui WhatsApp untuk tujuan pendaftaran dealer, tertakluk kepada <a href="https://eastel.com.my/privacy-policy" target="_blank" rel="noopener">Dasar Privasi</a>.</p>
+        <p class="privacy">🔒 Maklumat anda dilindungi. Dengan mendaftar, anda bersetuju maklumat ini dihantar melalui WhatsApp dan disimpan untuk tujuan pendaftaran dealer. Nama pertama anda mungkin dipaparkan sebagai pendaftar baru di laman ini. Tertakluk kepada <a href="https://eastel.com.my/privacy-policy" target="_blank" rel="noopener">Dasar Privasi</a>.</p>
       </div>
 
       <div class="success" id="success">
@@ -317,7 +317,7 @@ $("#yr").textContent = new Date().getFullYear();
   let ref = CONFIG.DEFAULT_REFERRAL;
   try{ const p = new URLSearchParams(location.search).get("ref"); if(p) ref = p.slice(0,40); }catch(e){}
   $("#refName").textContent = ref;
-  if(ref !== CONFIG.DEFAULT_REFERRAL){ const q = "?ref=" + encodeURIComponent(ref); $("#tabSim").href = "beli-sim.html" + q; $("#toSim").href = "beli-sim.html" + q; }
+  if(ref !== CONFIG.DEFAULT_REFERRAL){ const q = "?ref=" + encodeURIComponent(ref); $("#tabSim").href = "beli-sim.html" + q; $("#toSim").href = "beli-sim.html" + q; $("#tabBp").href = "blueprint.html" + q; }
 })();
 
 /* video */
@@ -368,7 +368,7 @@ $("#regForm").addEventListener("submit", async e => {
   btn.disabled = true; btn.textContent = "Sedang proses...";
 
   const referral = $("#refName").textContent;
-  const payload = { name, contact: wa, address: addr, email, age, referral,
+  const payload = { name, contact: wa, address: addr, email, age, referral, consent: true,
                     submittedAt: new Date().toISOString(), page: location.href };
 
   if(CONFIG.WEBHOOK_URL){
@@ -399,5 +399,88 @@ $("#regForm").addEventListener("submit", async e => {
   $(id).addEventListener("input", () => $(id).closest(".field").classList.remove("err"));
 });
 </script>
+<!-- ===== POP UP PENDAFTARAN (data sebenar sahaja) ===== -->
+<style>
+  #toastBox{position:fixed;top:12px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none;padding:0 12px}
+  .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;max-width:420px;width:100%;background:#fff;border:2px solid #cfe2fb;border-radius:999px;padding:10px 14px 10px 10px;box-shadow:0 14px 34px rgba(13,27,62,.18);transform:translateY(-130%);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .35s}
+  .toast.show{transform:translateY(0);opacity:1}
+  .toast .av{flex:0 0 40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3d86e8,#1c56c9);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+  .toast .tx{flex:1;min-width:0;font-size:14px;line-height:1.3;color:#0d1b3e}
+  .toast .tx b{font-weight:800}
+  .toast .tx small{display:block;color:#5c6785;font-size:12px;margin-top:1px}
+  .toast .x{border:0;background:transparent;color:#5c6785;font-size:20px;line-height:1;cursor:pointer;padding:4px 6px}
+  @media (prefers-reduced-motion:reduce){.toast{transition:opacity .2s;transform:none}}
+</style>
+<div id="toastBox" aria-live="polite"></div>
+<script>
+/* ============ SENARAI PENDAFTAR SEBENAR ============
+   Senarai manual (optional). Pendaftar dari Google Sheet (WEBHOOK_URL) akan ditambah automatik.
+   Isi HANYA nama pendaftar sebenar yang dah setuju namanya dipaparkan.
+   Guna nama pertama sahaja.
+   name : nama pertama
+   time : masa daftar sebenar, format "2026-11-16T14:30" (waktu Malaysia)
+   text : (optional) ayat selepas nama. Default: "baru daftar"
+   Contoh format (buang // untuk guna):
+   // { name:"Ali", time:"2026-11-16T14:30" },
+   // { name:"Siti", time:"2026-11-15T21:10", text:"baru daftar sebagai dealer" },
+*/
+const SIGNUPS = [
+];
+const TOAST = { firstDelay: 4000, showFor: 4500, gap: 7000, maxAgeDays: 30 };
+/* ================================================= */
+(function(){
+  const box = document.getElementById("toastBox");
+  function clean(arr){
+    const now = Date.now(), seen = new Set();
+    return arr.map(s => ({ ...s, t: new Date(String(s.time) + "+08:00").getTime() }))
+      .filter(s => s.name && !isNaN(s.t) && s.t <= now && now - s.t <= TOAST.maxAgeDays * 864e5)
+      .filter(s => { const k = s.name.toLowerCase() + "|" + s.t; if(seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a,b) => b.t - a.t);
+  }
+  async function fetchReal(){
+    try{
+      const url = (typeof CONFIG !== "undefined" && CONFIG.WEBHOOK_URL) ? CONFIG.WEBHOOK_URL : "";
+      if(!url) return [];
+      const r = await fetch(url + (url.indexOf("?") > -1 ? "&" : "?") + "action=recent", { cache: "no-store" });
+      const j = await r.json();
+      return Array.isArray(j.signups) ? j.signups : [];
+    }catch(e){ return []; }
+  }
+  function ago(t){
+    const m = Math.floor((Date.now() - t) / 6e4);
+    if(m < 1) return "baru sebentar tadi";
+    if(m < 60) return m + " minit lalu";
+    const h = Math.floor(m / 60);
+    if(h < 24) return h + " jam lalu";
+    return Math.floor(h / 24) + " hari lalu";
+  }
+  function run(list){
+    let i = 0, closed = false;
+    function next(){
+      if(closed) return;
+      const s = list[i % list.length]; i++;
+      const el = document.createElement("div"); el.className = "toast";
+      const av = document.createElement("div"); av.className = "av"; av.textContent = s.name.trim().charAt(0).toUpperCase();
+      const tx = document.createElement("div"); tx.className = "tx";
+      const b = document.createElement("b"); b.textContent = s.name.trim();
+      tx.append(b, " " + (s.text || "baru daftar"));
+      const sm = document.createElement("small"); sm.textContent = ago(s.t); tx.append(sm);
+      const x = document.createElement("button"); x.className = "x"; x.type = "button"; x.setAttribute("aria-label","Tutup"); x.textContent = "×";
+      x.addEventListener("click", () => { closed = true; el.classList.remove("show"); setTimeout(() => el.remove(), 400); });
+      el.append(av, tx, x); box.append(el);
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("show")));
+      setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 500); }, TOAST.showFor);
+      setTimeout(next, TOAST.showFor + TOAST.gap);
+    }
+    setTimeout(next, TOAST.firstDelay);
+  }
+  (async () => {
+    const real = await fetchReal();
+    const list = clean(SIGNUPS.concat(real));
+    if(list.length) run(list);
+  })();
+})();
+</script>
+
 </body>
 </html>
